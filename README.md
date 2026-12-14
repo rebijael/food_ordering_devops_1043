@@ -5,7 +5,7 @@ This repository contains a DevOps workflow diagram and a standalone Flask food-o
 ## Contents
 
 - `diagrams/devops workflow.drawio.png`: project workflow diagram.
-- `food_ordering_app/`: Flask app source, templates, and static assets.
+- `monolithic_app/`: Flask app source, templates, and static assets.
 
 ## Run the application
 
@@ -13,7 +13,7 @@ Requirements: Python 3.9 or newer and Git.
 
 ```bash
 git clone https://github.com/rebijael/food_ordering_devops_1043.git
-cd food_ordering_devops_1043/food_ordering_app
+cd food_ordering_devops_1043/monolithic_app
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
