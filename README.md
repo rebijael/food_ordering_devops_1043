@@ -1,30 +1,32 @@
-# Foodie Online Food Ordering
+# food_ordering_devops_1043
 
-A small Flask application for browsing a food menu, managing a session-based cart, placing orders, and tracking order status. Orders are stored in a local SQLite database.
+This repository contains a DevOps workflow diagram and a standalone Flask food-ordering application.
 
-## Requirements
+## Contents
 
-- Python 3.9 or newer
-- Git
+- `diagrams/devops workflow.drawio.png`: project workflow diagram.
+- `food_ordering_app/`: Flask app source, templates, and static assets.
 
-## Run locally
+## Run the application
+
+Requirements: Python 3.9 or newer and Git.
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/food_ordering_devops_1043.git
-cd food_ordering_devops_1043
+git clone https://github.com/rebijael/food_ordering_devops_1043.git
+cd food_ordering_devops_1043/food_ordering_app
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python app.py
 ```
 
-On Windows PowerShell, activate the environment with `.venv\\Scripts\\Activate.ps1` instead of the `source` command.
+On Windows PowerShell, activate the environment with `.venv\\Scripts\\Activate.ps1` instead of the `source` command. Then open http://127.0.0.1:5000.
 
-Open http://127.0.0.1:5000 in your browser. The SQLite database (`food_ordering.db`) is initialized locally when the app starts. It is intentionally excluded from Git.
+The app initializes a local SQLite database at startup. The database and virtual environments are excluded from Git.
 
 ## Configuration
 
-Set `FLASK_SECRET_KEY` to a long, random value before using the app beyond local development. If it is not set, the app uses a development-only default. Do not commit secrets or `.env` files.
+Set `FLASK_SECRET_KEY` to a long, random value before using the app beyond local development. The app otherwise uses a development-only default. Do not commit secrets or `.env` files.
 
 macOS/Linux:
 
