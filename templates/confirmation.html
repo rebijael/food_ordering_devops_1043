@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Confirmed</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf7ef;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .box {
+            background: white;
+            max-width: 500px;
+            margin: auto;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px #ccc;
+        }
+
+        h1 { color: #27864a; }
+
+        .order {
+            font-size: 26px;
+            font-weight: bold;
+            color: #e87932;
+        }
+
+        a {
+            display: inline-block;
+            margin: 12px;
+            padding: 12px 22px;
+            background: #252b48;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>🎉 Order Confirmed!</h1>
+
+    <p>Your food order has been placed successfully.</p>
+
+    <p>Your Order Number:</p>
+
+    <div class="order">#{{ order_id }}</div>
+
+    <p>Total Amount: ₹{{ total }}</p>
+
+    <a href="/track/{{ order_id }}">Track Order</a>
+
+    <a href="/">Back to Home</a>
+
+</div>
+
+</body>
+</html>

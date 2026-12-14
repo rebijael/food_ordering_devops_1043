@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Menu | Foodie</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f8fc;
+            color: #263238;
+        }
+
+        /* Navigation */
+        header {
+            background: #252b48;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            color: #ffd166;
+            font-size: 26px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 16px;
+        }
+
+        nav a:hover {
+            color: #ffd166;
+        }
+
+        /* Menu Heading */
+        .heading {
+            text-align: center;
+            padding: 55px 20px 20px;
+        }
+
+        .heading h1 {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .heading p {
+            color: #777;
+            font-size: 16px;
+        }
+
+        /* Food Grid */
+        .menu {
+            width: 90%;
+            max-width: 1250px;
+            margin: 35px auto 70px;
+
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 30px;
+        }
+
+        /* Individual Food Cards */
+        .food-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px 22px;
+            text-align: center;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+            border: 1px solid #eeeeee;
+            transition: 0.25s;
+            min-width: 0;
+        }
+
+        .food-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .emoji {
+            font-size: 65px;
+            margin-bottom: 20px;
+        }
+
+        .food-card h3 {
+            font-size: 19px;
+            min-height: 45px;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            color: #e87932;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        /* Add to Cart Button */
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 13px;
+            background: #e87932;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #c95e20;
+        }
+
+        footer {
+            background: #252b48;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        /* Responsive layout */
+        @media (max-width: 850px) {
+            .menu {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 550px) {
+            .menu {
+                grid-template-columns: 1fr;
+            }
+
+            .heading h1 {
+                font-size: 29px;
+            }
+
+            header {
+                padding: 18px 5%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Foodie 🍔</h2>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/menu">Menu</a>
+        <a href="/cart">Cart</a>
+    </nav>
+</header>
+
+<section class="heading">
+    <h1>Our Delicious Menu 🍽️</h1>
+    <p>Freshly prepared favourites, made just for you!</p>
+</section>
+
+<div class="menu">
+
+    {% for food in foods %}
+
+    <div class="food-card">
+
+        <div class="emoji">
+            {% if food.id == 1 %}
+                🥪
+            {% elif food.id == 2 %}
+                🍔
+            {% elif food.id == 3 %}
+                🍟
+            {% elif food.id == 4 %}
+                🍕
+            {% elif food.id == 5 %}
+                🍗
+            {% elif food.id == 6 %}
+                🍿
+            {% elif food.id == 7 %}
+                🧁
+            {% elif food.id == 8 %}
+                🧁
+            {% elif food.id == 9 %}
+                🌯
+            {% else %}
+                🍗
+            {% endif %}
+        </div>
+
+        <h3>{{ food.name }}</h3>
+
+        <p class="price">₹{{ food.price }}</p>
+
+        <a href="/add/{{ food.id }}" class="btn">
+            + Add to Cart
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<footer>
+    <p>© 2026 Foodie | Online Food Ordering System</p>
+</footer>
+
+</body>
+</html>

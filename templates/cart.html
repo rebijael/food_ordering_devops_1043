@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Cart - Foodie</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f9fc;
+            padding: 30px;
+            color: #263238;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        h1 { text-align: center; }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #e87932;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .total {
+            text-align: right;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🛒 Your Shopping Cart</h1>
+
+    {% if items %}
+
+        {% for item in items %}
+        <div class="item">
+            <span>{{ item.name }}</span>
+            <strong>₹{{ item.price }}</strong>
+        </div>
+        {% endfor %}
+
+        <p class="total">Total: ₹{{ total }}</p>
+
+        <div class="actions">
+            <a href="/menu" class="btn">Add More</a>
+
+            <form action="/confirm" method="POST">
+                <button type="submit" class="btn">
+                    Confirm Order
+                </button>
+            </form>
+        </div>
+
+    {% else %}
+
+        <p>Your cart is empty!</p>
+        <a href="/menu" class="btn">Explore Menu</a>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
