@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Restaurants{% endblock %}
+{% block content %}
+<section class="page-heading"><p class="eyebrow">Local, lovely, made fresh</p><h1>Meet our kitchens.</h1><p>Every dish starts with a good neighbourhood kitchen.</p></section>
+<section class="section-block restaurant-directory"><div class="restaurant-grid restaurant-grid-large">{% for restaurant in restaurants %}<a class="restaurant-card restaurant-card-large" href="{{ url_for('restaurant_detail', restaurant_id=restaurant.id) }}"><span class="restaurant-symbol">{{ '%02d'|format(loop.index) }}</span><div><p class="card-kicker">NEIGHBOURHOOD KITCHEN</p><h2>{{ restaurant.name }}</h2><p>{{ restaurant.location }}</p><p class="restaurant-description">{{ restaurant.description }}</p></div><span class="arrow">↗</span></a>{% endfor %}</div></section>
+{% endblock %}

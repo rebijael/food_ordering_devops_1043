@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<section class="auth-layout"><div class="auth-art"><p class="eyebrow">Make it yours</p><h1>Good meals,<br>made personal.</h1><span class="auth-illustration">🥘</span></div><div class="auth-form"><p class="eyebrow">Get started</p><h2>Create account</h2><form method="post" class="form-stack"><label>Your name<input type="text" name="name" autocomplete="name" maxlength="100" required></label><label>Email address<input type="email" name="email" autocomplete="email" maxlength="254" required></label><label>Password<input type="password" name="password" autocomplete="new-password" minlength="8" required><small>Use at least 8 characters.</small></label><button class="button button-dark button-wide" type="submit">Create account</button></form><p class="form-note">Already registered? <a href="{{ url_for('login') }}">Log in</a>.</p></div></section>
+{% endblock %}

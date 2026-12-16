@@ -1,95 +1,16 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Your Cart - Foodie</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f8f9fc;
-            padding: 30px;
-            color: #263238;
-        }
-
-        .container {
-            max-width: 650px;
-            margin: auto;
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px #ddd;
-        }
-
-        h1 { text-align: center; }
-
-        .item {
-            display: flex;
-            justify-content: space-between;
-            padding: 15px;
-            border-bottom: 1px solid #ddd;
-        }
-
-        .btn {
-            display: inline-block;
-            background: #e87932;
-            color: white;
-            padding: 12px 20px;
-            border: none;
-            border-radius: 7px;
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        .total {
-            text-align: right;
-            font-size: 22px;
-            font-weight: bold;
-        }
-
-        .actions {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 25px;
-        }
-    </style>
-</head>
-
-<body>
-
-<div class="container">
-
-    <h1>🛒 Your Shopping Cart</h1>
-
+{% extends 'base.html' %}
+{% block title %}Your cart{% endblock %}
+{% block content %}
+<section class="page-heading page-heading-left"><p class="eyebrow">Your selection</p><h1>Your basket.</h1><p>Good food is just a few steps away.</p></section>
+<section class="section-block cart-layout">
     {% if items %}
-
+    <div class="cart-list">
         {% for item in items %}
-        <div class="item">
-            <span>{{ item.name }}</span>
-            <strong>₹{{ item.price }}</strong>
-        </div>
+        <article class="cart-row"><div class="cart-item-info"><p class="card-kicker">{{ item.restaurant_name }}</p><h2>{{ item.name }}</h2><p>₹{{ '%.2f'|format(item.price) }} each</p></div><div class="cart-controls"><form action="{{ url_for('cart_update', cart_id=item.cart_id) }}" method="post" class="quantity-form"><button class="quantity-step" type="button" data-quantity-step="-1" aria-label="Decrease quantity">−</button><input aria-label="Quantity for {{ item.name }}" type="number" name="quantity" value="{{ item.quantity }}" min="1" max="99" required><button class="quantity-step" type="button" data-quantity-step="1" aria-label="Increase quantity">+</button><button class="button button-small" type="submit">Update</button></form><strong>₹{{ '%.2f'|format(item.price * item.quantity) }}</strong><form action="{{ url_for('cart_remove', cart_id=item.cart_id) }}" method="post"><button class="text-button" type="submit">Remove</button></form></div></article>
         {% endfor %}
-
-        <p class="total">Total: ₹{{ total }}</p>
-
-        <div class="actions">
-            <a href="/menu" class="btn">Add More</a>
-
-            <form action="/confirm" method="POST">
-                <button type="submit" class="btn">
-                    Confirm Order
-                </button>
-            </form>
-        </div>
-
-    {% else %}
-
-        <p>Your cart is empty!</p>
-        <a href="/menu" class="btn">Explore Menu</a>
-
-    {% endif %}
-
-</div>
-
-</body>
-</html>
+    </div>
+    <aside class="summary-panel"><p class="eyebrow">Order summary</p><h2>Nearly yours.</h2><div class="summary-line"><span>Subtotal</span><strong>₹{{ '%.2f'|format(subtotal) }}</strong></div><div class="summary-line"><span>Delivery</span><strong>₹0.00</strong></div><div class="summary-total"><span>Total</span><strong>₹{{ '%.2f'|format(total) }}</strong></div><a class="button button-dark button-wide" href="{{ url_for('checkout') }}">Continue to checkout <span aria-hidden="true">→</span></a><a class="summary-back" href="{{ url_for('menu') }}">Keep browsing</a></aside>
+    {% else %}<div class="empty-state"><span class="empty-icon">🛍️</span><h2>Your basket is waiting.</h2><p>Find something delicious in the menu.</p><a class="button button-dark" href="{{ url_for('menu') }}">Browse menu</a></div>{% endif %}
+</section>
+{% endblock %}

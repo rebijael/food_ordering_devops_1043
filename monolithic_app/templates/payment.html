@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Payment{% endblock %}
+{% block content %}
+<section class="page-heading page-heading-left"><p class="eyebrow">Secure your order</p><h1>Choose how to pay.</h1><p>UPI is simulated for this project. No real payment is collected.</p></section>
+<section class="section-block payment-layout"><div class="payment-order"><p class="eyebrow">Order {{ order['order_number'] }}</p><h2>₹{{ '%.2f'|format(order['total']) }}</h2><p>Order status: {{ order['status'] }}</p><p class="muted-copy">Select one method to finish placing your order.</p></div><form method="post" class="payment-options"><label class="payment-option"><input type="radio" name="method" value="UPI" required><span><strong>UPI (simulation)</strong><small>Mark this simulated payment as paid.</small></span><span class="payment-glyph">UPI</span></label><label class="payment-option"><input type="radio" name="method" value="Cash on Delivery" required><span><strong>Cash on Delivery</strong><small>Payment remains pending until delivery.</small></span><span class="payment-glyph">₹</span></label><button class="button button-dark button-wide" type="submit">Confirm payment choice</button></form></section>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<section class="page-heading page-heading-left"><p class="eyebrow">Almost there</p><h1>Delivery details.</h1><p>Review your order and confirm your delivery address.</p></section>
+<section class="section-block checkout-layout"><div class="checkout-items"><p class="eyebrow">In your order</p>{% for item in items %}<div class="checkout-row"><span><strong>{{ item['name'] }}</strong><small>Qty {{ item['quantity'] }} × ₹{{ '%.2f'|format(item['price']) }}</small></span><strong>₹{{ '%.2f'|format(item['quantity'] * item['price']) }}</strong></div>{% endfor %}<div class="summary-total"><span>Total</span><strong>₹{{ '%.2f'|format(total) }}</strong></div></div><aside class="address-panel"><p class="eyebrow">Delivering to</p><h2>{{ profile['name'] }}</h2><p>{{ profile['phone'] or 'No phone number saved' }}</p><p>{{ profile['address'] or 'No address saved' }}</p><a class="text-link" href="{{ url_for('profile') }}">Update profile ↗</a><form method="post"><button class="button button-dark button-wide" type="submit">Place order · ₹{{ '%.2f'|format(total) }}</button></form></aside></section>
+{% endblock %}

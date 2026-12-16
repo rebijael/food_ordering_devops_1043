@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}{{ food['name'] }}{% endblock %}
+{% block content %}
+<section class="detail-heading"><a class="back-link" href="{{ url_for('menu') }}">← Back to menu</a><p class="eyebrow">{{ food['restaurant_name'] }}</p><h1>{{ food['name'] }}</h1><p class="detail-description">{{ food['description'] }}</p><p class="detail-price">₹{{ '%.2f'|format(food['price']) }}</p><form action="{{ url_for('cart_add', food_id=food['id']) }}" method="post"><button class="button button-dark" type="submit">Add to cart +</button></form></section>
+{% endblock %}

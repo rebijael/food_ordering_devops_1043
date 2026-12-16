@@ -1,116 +1,37 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Foodie - Online Food Ordering</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #f8f9fc;
-            color: #263238;
-        }
-
-        header {
-            background: #252b48;
-            color: white;
-            padding: 22px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        header h2 {
-            color: #ffd166;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 25px;
-        }
-
-        
-.hero {
-    min-height: calc(100vh - 130px);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 60px 30px;
-    background: linear-gradient(135deg, #e3f2fd, #fff3d6);
-}
-
-.hero h1 {
-    font-size: clamp(42px, 5vw, 72px);
-    margin-bottom: 25px;
-    max-width: 1000px;
-}
-
-.hero p {
-    font-size: 22px;
-    line-height: 1.7;
-    margin-bottom: 40px;
-    color: #555;
-    max-width: 750px;
-}
-
-.hero .btn {
-    font-size: 19px;
-    padding: 18px 38px;
-    border-radius: 10px;
-}
-
-
-        .btn:hover {
-            background: #c95e20;
-        }
-
-        footer {
-            text-align: center;
-            padding: 20px;
-            background: #252b48;
-            color: white;
-        }
-    </style>
-</head>
-
-<body>
-
-    <header>
-        <h2>Foodie 🍔</h2>
-
-        <nav>
-            <a href="/">Home</a>
-            <a href="/menu">Menu</a>
-            <a href="/cart">Cart</a>
-        </nav>
-    </header>
-
-    <section class="hero">
-
-        <h1>Good Food, <span>Good Mood!</span></h1>
-
-        <p>
-            Delicious food delivered fresh to your doorstep.
-            Choose your favourites and order now!
-        </p>
-
-        <a href="/menu" class="btn">Explore Menu</a>
-
-    </section>
-
-    <footer>
-        <p>© 2026 Foodie - Online Food Ordering System</p>
-    </footer>
-
-</body>
-</html>
+{% extends 'base.html' %}
+{% block title %}Good food, closer{% endblock %}
+{% block content %}
+<section class="home-intro">
+    <div class="intro-copy">
+        <p class="eyebrow">A little goodness, delivered</p>
+        <h1>Make room<br>for <em>something</em><br>delicious.</h1>
+        <p class="intro-text">Local kitchens, warm plates, and your favourite comfort food. Pick a dish and we’ll take it from here.</p>
+        <a class="button button-dark" href="{{ url_for('menu') }}">Explore the menu <span aria-hidden="true">↗</span></a>
+        <div class="intro-note"><span class="note-dot"></span> Made fresh by neighbourhood kitchens</div>
+    </div>
+    <div class="intro-art" aria-label="A selection of freshly prepared meals">
+        <div class="art-label label-top">Good things<br>are cooking</div>
+        <div class="food-plate"><span>🍕</span><span>🍗</span><span>🥪</span><span>🍟</span></div>
+        <div class="art-label label-bottom">Fresh from<br>our kitchens</div>
+    </div>
+</section>
+<section class="section-block">
+    <div class="section-heading"><div><p class="eyebrow">A few favourites</p><h2>Popular right now</h2></div><a class="text-link" href="{{ url_for('menu') }}">See the whole menu ↗</a></div>
+    <div class="food-grid food-grid-featured">
+        {% for food in foods %}
+        <article class="food-card">
+            <a class="food-visual visual-{{ loop.index % 5 }}" href="{{ url_for('food_detail', food_id=food.id) }}" aria-label="View {{ food.name }}"><span>{{ ['🥪','🍔','🍟','🍕','🍗','🍿'][loop.index0 % 6] }}</span></a>
+            <div class="food-card-body"><p class="card-kicker">{{ food.restaurant_name }}</p><h3><a href="{{ url_for('food_detail', food_id=food.id) }}">{{ food.name }}</a></h3><p class="food-desc">{{ food.description }}</p><div class="food-card-foot"><strong>₹{{ '%.2f'|format(food.price) }}</strong><form action="{{ url_for('cart_add', food_id=food.id) }}" method="post"><button class="button button-small" type="submit">Add +</button></form></div></div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+<section class="section-block restaurants-strip">
+    <div class="section-heading"><div><p class="eyebrow">Made nearby</p><h2>Meet the kitchens</h2></div><a class="text-link" href="{{ url_for('restaurants') }}">All restaurants ↗</a></div>
+    <div class="restaurant-grid">
+        {% for restaurant in restaurants %}
+        <a class="restaurant-card" href="{{ url_for('restaurant_detail', restaurant_id=restaurant.id) }}"><span class="restaurant-symbol">{{ '01' if loop.index == 1 else '02' }}</span><div><h3>{{ restaurant.name }}</h3><p>{{ restaurant.location }}</p></div><span class="arrow">↗</span></a>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

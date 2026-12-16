@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Your profile{% endblock %}
+{% block content %}
+<section class="page-heading page-heading-left"><p class="eyebrow">Account details</p><h1>Your profile.</h1><p>Keep your contact and delivery details up to date.</p></section>
+<section class="section-block narrow-section"><form method="post" class="form-panel form-stack"><label>Name<input name="name" value="{{ profile['name'] }}" maxlength="100" required></label><label>Email address<input type="email" value="{{ profile['email'] }}" disabled><small>Email address cannot be changed here.</small></label><label>Phone number<input type="tel" name="phone" value="{{ profile['phone'] or '' }}" autocomplete="tel" maxlength="30"></label><label>Delivery address<textarea name="address" rows="4" autocomplete="street-address" maxlength="500">{{ profile['address'] or '' }}</textarea><small>A delivery address is needed before checkout.</small></label><button class="button button-dark" type="submit">Save profile</button></form></section>
+{% endblock %}
